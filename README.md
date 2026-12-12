@@ -10,11 +10,11 @@ I’m a software developer and web analyst in Dortmund. I created **[Aliflix](ht
   <a href="https://github.com/alishaban144/aliflix-android/releases/latest">Latest release</a>
 </p>
 
-I design and build the app with Kotlin, Jetpack Compose and Media3. I run the TypeScript backend on Cloudflare Workers and use Durable Objects for live sessions.
+I design and build the app with Kotlin, Jetpack Compose and Media3. I run the TypeScript backend on Cloudflare Workers. Durable Objects let Talk [finish planning a double feature](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/app/src/androidTestMobile/java/com/aliflix/app/talk/TalkAgentGoalDeviceTest.kt#L13-L37) even after the voice session ends.
 
 **Recommendations.** Liking *The Shining* shouldn’t make *The Martian* a worse match for someone who loves *Interstellar*. I designed the [matching model](https://github.com/alishaban144/alishaban144/blob/main/notes/personal-matching.md) to keep those interests separate.
 
-**Talk.** Interrupt a recommendation and ask for two films that fit into three hours with a break. Talk checks runtimes and can [finish planning after the conversation ends](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/app/src/androidTestMobile/java/com/aliflix/app/talk/TalkAgentGoalDeviceTest.kt#L13-L37). In a film, Talk uses [frames, audio and earlier dialogue](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/app/src/mobile/java/com/aliflix/app/player/PlayerSceneMemory.kt#L226-L254) to explain a scene. A single voice request can [switch the dub, select subtitles and sync them](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/recommendation-worker/test/talk-orchestrator.test.ts#L14-L23).
+**Talk.** When someone interrupts with “save the second one,” the app has to know which film they mean. I use [one catalogue ID](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/recommendation-worker/test/talk-grounding.test.ts#L23-L44) for the spoken recommendation, the poster and the follow-up action. During playback, Talk uses [frames, audio and earlier dialogue](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/app/src/mobile/java/com/aliflix/app/player/PlayerSceneMemory.kt#L226-L254) to explain a scene.
 
 **Audio and subtitles.** Aliflix can pair one release’s picture with another’s soundtrack. It [compares frames across the film](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/app/src/mobile/java/com/aliflix/app/player/CompanionTracks.kt#L48-L83) to check that both use the same cut. The [subtitle engine](https://github.com/alishaban144/alishaban144/blob/main/notes/subtitle-sync.md) aligns subtitles to speech on the phone, even across languages.
 
@@ -25,7 +25,7 @@ I design and build the app with Kotlin, Jetpack Compose and Media3. I run the Ty
 
 I use Codex to explore edge cases and write regression tests. For Talk, I check [which dialogue Gemini Live receives after a rewind](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/app/src/testMobile/java/com/aliflix/app/talk/TalkEpisodeMemoryTest.kt#L159-L165) and [whether repeating a voice command changes the result](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/app/src/testMobile/java/com/aliflix/app/talk/TalkNativeActionsTest.kt#L41-L60).
 
-I check playback on a Pixel 7a. [GitHub Actions](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/.github/workflows/mobile-release.yml) runs the Android and Worker tests, builds the signed APK and verifies it before publication.
+I check playback on a Pixel 7a. The [voice control tests](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/recommendation-worker/test/talk-orchestrator.test.ts#L14-L23) cover commands that depend on each other, like switching the dub before syncing subtitles. [GitHub Actions](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/.github/workflows/mobile-release.yml) runs the Android and Worker tests, builds the signed APK and verifies it before publication.
 
 </details>
 
