@@ -1,26 +1,39 @@
 # Ali Shaaban
 
-I build Android apps and backend services. My main project is a media player you can ask about the scene you’re watching. I also work as a web analyst and study Digital Transformation (MSc) at FH Dortmund.
+I’m a software developer and web analyst in Dortmund. I created **[Aliflix](https://github.com/alishaban144/aliflix-android#readme)**, an Android streaming app with on-device recommendations, a live AI voice assistant and watch parties that work across different video sources.
 
-## [Aliflix](https://github.com/alishaban144/aliflix-android#readme)
+[![Watch the 35-second Aliflix demo. Two Android screens show an episode of Dark and live film recommendations.](https://raw.githubusercontent.com/alishaban144/aliflix-android/v3.1.234/docs/readme/aliflix.webp)](https://cdn.jsdelivr.net/gh/alishaban144/aliflix-android@v3.1.234/docs/readme/aliflix.mp4)
 
-I built the player with Kotlin, Jetpack Compose and Media3. Its TypeScript backend runs on Cloudflare Workers.
+<p align="center">
+  <a href="https://github.com/alishaban144/aliflix-android/tree/v3.1.234">Source code</a> &nbsp;·&nbsp;
+  <a href="https://github.com/alishaban144/aliflix-android/blob/v3.1.234/docs/ARCHITECTURE.md">Architecture</a> &nbsp;·&nbsp;
+  <a href="https://github.com/alishaban144/aliflix-android/releases/latest">Latest release</a>
+</p>
 
-- **Voice assistant.** Rewind from 2:30 to 0:45 and ask Talk, “What caused this?” The [dialogue sent to Gemini](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/app/src/testMobile/java/com/aliflix/app/talk/TalkEpisodeMemoryTest.kt#L159-L165) stops at 0:45.
-- **Subtitle sync.** Aliflix matches subtitles to speech detected on the phone. It [sets two scenes aside to verify large corrections](https://github.com/alishaban144/alishaban144/blob/main/notes/subtitle-sync.md).
+I design and build the app with Kotlin, Jetpack Compose and Media3. I run the TypeScript backend on Cloudflare Workers and use Durable Objects for live sessions.
 
-I use Codex to explore fixes and write regression tests. I check playback on a Pixel 7a. [GitHub Actions](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/.github/workflows/mobile-release.yml) runs the tests, signs the app and publishes releases.
+**Recommendations.** Liking *The Shining* shouldn’t make *The Martian* a worse match for someone who loves *Interstellar*. I designed the [matching model](https://github.com/alishaban144/alishaban144/blob/main/notes/personal-matching.md) to keep those interests separate.
 
-## Other projects
+**Talk.** Interrupt a recommendation and ask for two films that fit into three hours with a break. Talk checks runtimes and can [finish planning after the conversation ends](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/app/src/androidTestMobile/java/com/aliflix/app/talk/TalkAgentGoalDeviceTest.kt#L13-L37). In a film, Talk uses [frames, audio and earlier dialogue](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/app/src/mobile/java/com/aliflix/app/player/PlayerSceneMemory.kt#L226-L254) to explain a scene. A single voice request can [switch the dub, select subtitles and sync them](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/recommendation-worker/test/talk-orchestrator.test.ts#L14-L23).
 
-**[Park and Charge](https://github.com/usmanrangrez/ParkandCharge)** · I built the [user service](https://github.com/usmanrangrez/ParkandCharge/tree/main/user-service) for our team’s EV charging platform with Node.js, Express and PostgreSQL. I also [added a recovery step](https://github.com/usmanrangrez/ParkandCharge/commit/7697287221c425a302c9a4bb28c79fd728efdd4f) to release a reserved slot if the booking fails to save.
+**Audio and subtitles.** Aliflix can pair one release’s picture with another’s soundtrack. It [compares frames across the film](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/app/src/mobile/java/com/aliflix/app/player/CompanionTracks.kt#L48-L83) to check that both use the same cut. The [subtitle engine](https://github.com/alishaban144/alishaban144/blob/main/notes/subtitle-sync.md) aligns subtitles to speech on the phone, even across languages.
 
-**[Lift](https://github.com/alishaban144/lift-android)** · A custom Android audio dial in Java that [screen reader users can adjust](https://github.com/alishaban144/lift-android/blob/main/app/src/main/java/app/lift/audio/GainBezel.java#L169-L188).
+**Watch Together.** Viewers share a clock and keep their own streams and subtitles. If you fall 900 ms behind, [playback speeds up to 1.03×](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/app/src/mobile/java/com/aliflix/app/party/WatchPartyClient.kt#L65-L72) to catch up without skipping dialogue.
 
-**[Yerba Vibe](https://github.com/alishaban144/mate-new)** · Switching to Arabic in my Vue café app changes the page direction and requests the Arabic menu over GraphQL.
+<details>
+<summary>How I test and release Aliflix</summary>
 
-## Data and research
+I use Codex to explore edge cases and write regression tests. For Talk, I check [which dialogue Gemini Live receives after a rewind](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/app/src/testMobile/java/com/aliflix/app/talk/TalkEpisodeMemoryTest.kt#L159-L165) and [whether repeating a voice command changes the result](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/app/src/testMobile/java/com/aliflix/app/talk/TalkNativeActionsTest.kt#L41-L60).
 
-Since 2021, I’ve analysed site traffic and campaign performance for *I Believe in Science*. I check unusual patterns in Google Analytics and turn the findings into recommendations for the team.
+I check playback on a Pixel 7a. [GitHub Actions](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/.github/workflows/mobile-release.yml) runs the Android and Worker tests, builds the signed APK and verifies it before publication.
 
-For a systematic review of sustainability and digital transformation in project-based work, I searched the literature, screened papers and synthesised the findings.
+</details>
+
+## Beyond Aliflix
+
+For [**Park and Charge**](https://github.com/usmanrangrez/ParkandCharge), our team’s EV charging platform, I built the [user service](https://github.com/usmanrangrez/ParkandCharge/tree/main/user-service) with Node.js, Express and PostgreSQL. I also [added a recovery step](https://github.com/usmanrangrez/ParkandCharge/commit/7697287221c425a302c9a4bb28c79fd728efdd4f) to release a charging slot if the booking fails to save.
+
+Since 2021, I’ve used Google Analytics to evaluate campaigns for *I Believe in Science*. At FH Dortmund, I’m studying Digital Transformation (MSc) and have conducted a systematic review of sustainability in project-based work.
+
+[**Lift**](https://github.com/alishaban144/lift-android/blob/main/app/src/main/java/app/lift/audio/GainBezel.java#L169-L188) · Accessible Android audio controls in Java<br>
+[**Yerba Vibe**](https://github.com/alishaban144/mate-new) · A café menu in Arabic, English and German with Vue and GraphQL
