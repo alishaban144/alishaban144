@@ -1,58 +1,26 @@
 # Ali Shaaban
 
-Computer Science graduate and M.Sc. Digital Transformation student at FH Dortmund. I build mobile and web applications, integrate AI services, and work on requirements, testing and technical documentation.
+I build Android apps and backend services. My main project is a media player you can ask about the scene you’re watching. I also work as a web analyst and study Digital Transformation (MSc) at FH Dortmund.
 
-## Projects
+## [Aliflix](https://github.com/alishaban144/aliflix-android#readme)
 
-### [Aliflix](https://github.com/alishaban144/aliflix-android)
-Independent Android project · Kotlin, Jetpack Compose, TypeScript, Cloudflare Workers, Firebase
+I built the player with Kotlin, Jetpack Compose and Media3. Its TypeScript backend runs on Cloudflare Workers.
 
-- Develop the native mobile application and its recommendation backend, integrating external APIs and HTTP services.
-- Use Groq and Gemini for title recommendations, validate suggestions against TMDB catalogue data, and provide catalogue-based fallbacks when AI services are unavailable.
-- Implement request handling, filtering and recommendation sessions using Workers and Durable Objects.
-- Maintain GitHub Actions workflows for testing and signed mobile releases, with APK signer, size and SHA-256 checks.
+- **Voice assistant.** Rewind from 2:30 to 0:45 and ask Talk, “What caused this?” The [dialogue sent to Gemini](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/app/src/testMobile/java/com/aliflix/app/talk/TalkEpisodeMemoryTest.kt#L159-L165) stops at 0:45.
+- **Subtitle sync.** Aliflix matches subtitles to speech detected on the phone. It [sets two scenes aside to verify large corrections](https://github.com/alishaban144/alishaban144/blob/main/notes/subtitle-sync.md).
 
-[Source](https://github.com/alishaban144/aliflix-android) · [Releases](https://github.com/alishaban144/aliflix-android/releases/latest) · [Architecture](https://github.com/alishaban144/aliflix-android#ask-aliflix-architecture)
+I use Codex to explore fixes and write regression tests. I check playback on a Pixel 7a. [GitHub Actions](https://github.com/alishaban144/aliflix-android/blob/v3.1.234/.github/workflows/mobile-release.yml) runs the tests, signs the app and publishes releases.
 
-### [Park and Charge](https://github.com/usmanrangrez/dmsa-sose2026-NullPointers)
-University team project · Microservices, REST APIs, Docker, Eureka
+## Other projects
 
-- Developed the User Management component, covering authentication, user profiles and role-based access.
-- Contributed to API integration, container configuration, service discovery and troubleshooting across services.
-- Prepared architecture documentation, technical guides and Postman API testing resources.
+**[Park and Charge](https://github.com/usmanrangrez/ParkandCharge)** · I built the [user service](https://github.com/usmanrangrez/ParkandCharge/tree/main/user-service) for our team’s EV charging platform with Node.js, Express and PostgreSQL. I also [added a recovery step](https://github.com/usmanrangrez/ParkandCharge/commit/7697287221c425a302c9a4bb28c79fd728efdd4f) to release a reserved slot if the booking fails to save.
 
-[Source and documentation](https://github.com/usmanrangrez/dmsa-sose2026-NullPointers) · [Architecture](https://github.com/usmanrangrez/dmsa-sose2026-NullPointers/blob/main/ARCHITECTURE.md)
+**[Lift](https://github.com/alishaban144/lift-android)** · A custom Android audio dial in Java that [screen reader users can adjust](https://github.com/alishaban144/lift-android/blob/main/app/src/main/java/app/lift/audio/GainBezel.java#L169-L188).
 
-### [Yerba Vibe](https://github.com/alishaban144/mate-new)
-Web application · Vue, Node.js, Express, REST, GraphQL
+**[Yerba Vibe](https://github.com/alishaban144/mate-new)** · Switching to Arabic in my Vue café app changes the page direction and requests the Arabic menu over GraphQL.
 
-A café application with English, German and Arabic content, a product menu, a brewing guide and a demonstration shopping basket. Built with a Vue frontend and Express backend; the server-side basket uses an in-memory store.
+## Data and research
 
-## Engineering and collaboration
+Since 2021, I’ve analysed site traffic and campaign performance for *I Believe in Science*. I check unusual patterns in Google Analytics and turn the findings into recommendations for the team.
 
-In a university project involving representatives of a German AI company, I contributed to requirements elicitation, Jira backlog management, acceptance criteria and usability evaluation.
-
-I help university teammates get started with OpenAI Codex and Google Antigravity, sharing practical guidance and updates.
-
-| Area | Tools and practices |
-| --- | --- |
-| Development | Kotlin, JavaScript, TypeScript, Git |
-| Quality and delivery | Regression testing, scenario-based testing, technical documentation, Agile, Scrum |
-| Requirements | Jira, Confluence, requirements analysis, acceptance criteria, usability evaluation |
-| AI and automation | AI-assisted development, AI agents, prompt design, Codex, Google Antigravity, n8n |
-
-Introductory hands-on experience with Power Automate and SharePoint through self-directed learning and small tasks; experience using Copilot for Windows.
-
-## Education and training
-
-**M.Sc. Digital Transformation · FH Dortmund, Germany**  
-October 2025–present · Expected graduation: September 2027  
-Study areas include requirements engineering, human–computer interaction, distributed microservices, advanced web engineering, management systems and audit.
-
-**B.Sc. Computer Science · Arab Open University, Lebanon**  
-October 2017–June 2022 · GPA: 3.63/4.00
-
-**AI and Machine Learning Traineeship · Tripoli Entrepreneurs Club**  
-2020
-
-**Languages:** English (fluent), Arabic (native), German (A2+, continuing to improve).
+For a systematic review of sustainability and digital transformation in project-based work, I searched the literature, screened papers and synthesised the findings.
