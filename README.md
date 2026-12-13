@@ -2,7 +2,7 @@
 
 I’m a software developer and web analyst in Dortmund. I created **[Aliflix](https://github.com/alishaban144/aliflix-android#readme)**, an Android streaming app with on-device recommendations, a live AI voice assistant and watch parties that work across different video sources.
 
-[![Watch the 35-second Aliflix demo. Two Android screens show an episode of Dark and live film recommendations.](https://raw.githubusercontent.com/alishaban144/aliflix-android/v3.1.234/docs/readme/aliflix.webp)](https://cdn.jsdelivr.net/gh/alishaban144/aliflix-android@v3.1.234/docs/readme/aliflix.mp4)
+https://github.com/user-attachments/assets/7c9a555a-5ce6-48f5-9a9d-f10abb77140d
 
 <p align="center">
   <a href="https://github.com/alishaban144/aliflix-android/tree/v3.1.234">Source code</a> &nbsp;·&nbsp;
